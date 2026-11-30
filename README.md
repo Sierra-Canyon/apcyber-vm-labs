@@ -17,6 +17,7 @@ Starting in Unit 3, the hands-on work in this course happens on a Linux virtual 
 | 5.5 | [Lying about names, and drowning the server](labs/05.5-lying-about-names/README.md) | Read five alerts and name each attack, then poison one name on your own VM and put it back |
 | 06 | [Knocking on every door](labs/06-knocking-on-every-door/README.md) | Read a port scan from its flags, find the banner, and rate a vulnerability scanner's findings |
 | 07 | [Encrypt a file with AES](labs/07-encrypt-a-file-with-aes/README.md) | Lock and unlock a file with AES, try the wrong password, then write Kestrel's wireless and VPN policy |
+| 7.5 | [Walls inside the network](labs/07.5-walls-inside-the-network/README.md) | Split Kestrel into five segments with their own subnets, check that your addresses fit, and place the web store in a screened subnet |
 | 08 | [A firewall on your VM](labs/08-a-firewall-on-your-vm/README.md) | Trace packets through an ACL, turn on `ufw`, watch rule order decide, and write egress rules |
 | 09 | [Reading a server's logs](labs/09-reading-a-servers-logs/README.md) | Read an authentication log and a network log from one night, and follow one address through both |
 
