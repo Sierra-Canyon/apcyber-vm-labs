@@ -26,9 +26,12 @@ git switch main
 git pull
 git switch -c lab08
 cd labs/08-a-firewall-on-your-vm
+gnome-text-editor ../../evidence/Lab08.md &
 ```
 
-*You should see* `Switched to a new branch 'lab08'`. Every command below runs from this folder, so the script is `../../scripts/record.py`. A second tab opened with **Ctrl+Shift+T** starts in the same folder.
+*You should see* `Switched to a new branch 'lab08'`, then the evidence file opens. Keep it open the whole lab: you fill in each table and answer each question as you reach it. Every command below runs from this folder, so the script is `../../scripts/record.py`. A second tab opened with **Ctrl+Shift+T** starts in the same folder.
+
+Save with **Ctrl+S** before every `record.py` command. When the editor says the file changed on disk, choose **Reload**: that is `record.py` writing an output into the file.
 
 ### Step 2: Trace twelve packets
 
@@ -46,7 +49,7 @@ These are the inbound rules on Kestrel's store firewall. The store server is `20
 | 8 | Allow | ICMP | 192.168.10.0/24 | any | any |
 | 9 | Block | any | any | any | any |
 
-Read each packet in the evidence file against the rules from the top. The first rule that matches decides. Write the rule number and Allow or Block.
+In the evidence file, read each packet in the Step 2 table against these rules from the top. The first rule that matches decides. Fill in the rule number and Allow or Block for every packet, then answer questions 1 and 2. Save with **Ctrl+S**.
 
 ### Step 3: Your VM's firewall now
 
@@ -72,7 +75,7 @@ On your **Mac**, open the Terminal app (Finder, Applications, Utilities) and typ
 curl -m 3 http://192.168.64.2:8080
 ```
 
-*You should see* a short web page that lists the files in your lab folder, and a new line in the VM's second tab with `192.168.64.1` at the start. Write down what happened for question 3.
+*You should see* a short web page that lists the files in your lab folder, and a new line in the VM's second tab with `192.168.64.1` at the start. Answer question 3 in the evidence file.
 
 ### Step 6: Turn the firewall on
 
@@ -87,7 +90,7 @@ python3 ../../scripts/record.py 08 step6 sudo ufw status verbose
 
 `sudo ufw enable` asks `Command may disrupt existing ssh connections. Proceed with operation (y|n)?` Type `y` and press **Enter**. It answers `Firewall is active and enabled on system startup`.
 
-Run the same `curl` on your Mac again. Wait the three seconds.
+Run the same `curl` on your Mac again. Wait the three seconds, then answer question 4.
 
 ### Step 7: What the firewall wrote down
 
@@ -95,7 +98,7 @@ Run the same `curl` on your Mac again. Wait the three seconds.
 python3 ../../scripts/record.py 08 step7 "sudo journalctl -k --no-pager | grep 'DPT=8080' | tail -n 3"
 ```
 
-Each line is a packet the firewall blocked. `SRC` is where it came from and `DPT` is the port it was for.
+Each line is a packet the firewall blocked. `SRC` is where it came from and `DPT` is the port it was for. Answer question 5.
 
 ### Step 8: Open one door
 
@@ -104,17 +107,11 @@ sudo ufw allow 8080/tcp
 python3 ../../scripts/record.py 08 step8 sudo ufw status numbered
 ```
 
-Run the `curl` on your Mac a third time.
+Run the `curl` on your Mac a third time, then answer question 6.
 
 ### Step 9: Turn in Part 1
 
-Open the evidence file:
-
-```bash
-gnome-text-editor ../../evidence/Lab08.md &
-```
-
-Answer questions 1 to 6 and the Part 1 table, save with **Ctrl+S**, then:
+Check that the Step 2 table and questions 1 to 6 are filled in. Save with **Ctrl+S**, then:
 
 ```bash
 git add ../../evidence/Lab08.md
@@ -127,7 +124,11 @@ Leave the firewall on. Part 2 starts from here.
 
 ## Part 2 (Meeting 41): Rule order
 
-Start the web server again in a second tab if it is not running (`python3 -m http.server 8080`), and in the first tab `cd` to your lab folder, `~/version_control/apcyber-2026-2027-vm-labs-<your-username>/labs/08-a-firewall-on-your-vm`.
+Start the web server again in a second tab if it is not running (`python3 -m http.server 8080`), and in the first tab `cd` to your lab folder, `~/version_control/apcyber-2026-2027-vm-labs-<your-username>/labs/08-a-firewall-on-your-vm`. Open the evidence file again and keep it open:
+
+```bash
+gnome-text-editor ../../evidence/Lab08.md &
+```
 
 ### Step 10: A Block rule at the top
 
@@ -171,7 +172,7 @@ git push
 
 Firewalls usually let everything out. In Lab 02, the bookkeeper's laptop called `198.51.100.23` every four minutes, all night, and the router let every one of those calls leave. An egress rule is a rule for what leaves.
 
-Start in your lab folder, as in Part 2, with the web server running in a second tab.
+Start in your lab folder, as in Part 2, with the web server running in a second tab and the evidence file open.
 
 ### Step 13: Out, before
 
@@ -228,4 +229,5 @@ git push
 | `ERROR: Could not delete non-existent rule` | Check the rule numbers with `sudo ufw status numbered`. |
 | `python3: can't open file` | From the lab folder the script is `../../scripts/record.py`. Run the `cd labs/08-a-firewall-on-your-vm` line from Step 1. |
 | `OSError: [Errno 98] Address already in use` | The web server is already running in another tab. Use that one. |
+| The editor says the file changed on disk | Choose **Reload**. Save before each `record.py` command so you do not lose an answer. |
 | Your VM cannot reach the internet after Part 3 | Run Step 16. `sudo ufw --force reset` turns the firewall off and removes every rule you added. |
