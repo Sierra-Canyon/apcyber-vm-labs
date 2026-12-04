@@ -174,6 +174,12 @@ Firewalls usually let everything out. In Lab 02, the bookkeeper's laptop called 
 
 Start in your lab folder, as in Part 2, with the web server running in a second tab and the evidence file open.
 
+The commands in Part 3 run `curl` inside the VM, and Ubuntu does not come with it. Install it first:
+
+```bash
+sudo apt install -y curl
+```
+
 ### Step 13: Out, before
 
 ```bash
@@ -230,4 +236,5 @@ git push
 | `python3: can't open file` | From the lab folder the script is `../../scripts/record.py`. Run the `cd labs/08-a-firewall-on-your-vm` line from Step 1. |
 | `OSError: [Errno 98] Address already in use` | The web server is already running in another tab. Use that one. |
 | The editor says the file changed on disk | Choose **Reload**. Save before each `record.py` command so you do not lose an answer. |
+| `curl: command not found` in Step 13 | Run `sudo apt install -y curl`, then Step 13 again. |
 | Your VM cannot reach the internet after Part 3 | Run Step 16. `sudo ufw --force reset` turns the firewall off and removes every rule you added. |
